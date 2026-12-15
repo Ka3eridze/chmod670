@@ -79,4 +79,31 @@ The server must save accepted jobs in `jobs.log` before returning their IDs to c
 
 After a restart, completed jobs keep their results and output, while previously running jobs return to the queue.
 
-## The Server  between Worker message format will be added after discussion with the worker owner.
+## 6. Server and Worker
+
+The worker connects to the server and sends one line first:
+
+- `HELLO <K>\n` — the worker can run K jobs at once.
+
+Server to worker:
+
+- `RUN <id> <timeout> <command>\n` — start this job. The command is the rest of the line.
+- `CANCEL <id>\n` — kill this job's process group. An unknown id is answered with `ERROR UNKNOWN_JOB <id>` and ignored by the server.
+
+Worker to server:
+
+- `RESULT <id> <status> <value> <length>\n` followed by exactly `length` output bytes and one `\n`.
+  `status` is `DONE` (value = exit code), `KILLED_TIMEOUT`, `KILLED_SIGNAL` (value = signal number) or `CANCELLED`.
+- `ERROR START_FAILED <id>\n` — fork or pipe failed; the server puts the job back in the queue.
+- `ERROR <reason>\n` — anything else; the server only logs it.
+
+A RESULT always frees one slot of that worker on the server. When the worker connection closes, every job still RUNNING on it goes back to QUEUED.
+
+## 7. Journal (jobs.log)
+
+Two kinds of lines:
+
+- `SUBMIT <id> <timeout> <priority> <command>`
+- `STATE <id> <state>` where state is written exactly as `status` prints it, e.g. `STATE T12-7 DONE 0`.
+
+The line is on the disk (`journal_append` does `fsync`) before the server answers the client or changes the table.
