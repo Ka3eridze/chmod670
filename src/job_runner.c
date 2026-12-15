@@ -55,6 +55,15 @@ int start_job(Job *job, const char *job_id, int timeout,
         return -1;
     }
 
+    if (fcntl(pipefd[0], F_SETFD, FD_CLOEXEC) == -1) {
+        perror("fcntl pipe cloexec");
+        close(pipefd[0]);
+        close(pipefd[1]);
+        fclose(job->output_file);
+        job->output_file = NULL;
+        return -1;
+    }
+
     flags = fcntl(pipefd[0], F_GETFL);
     if (flags == -1 || fcntl(pipefd[0], F_SETFL, flags | O_NONBLOCK) == -1) {
         perror("fcntl pipe");

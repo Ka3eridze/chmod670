@@ -442,6 +442,14 @@ int main(int argc, char *argv[])
         return 1;
     }
 
+    if (fcntl(socket_fd, F_SETFD, FD_CLOEXEC) == -1) {
+        perror("fcntl socket");
+        close(socket_fd);
+        free(jobs);
+        free(pollfds);
+        return 1;
+    }
+
     snprintf(hello, sizeof(hello), "HELLO %d\n", k);
     if (send_line(socket_fd, hello) == -1) {
         perror("send HELLO");
@@ -451,7 +459,7 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    printf("Connected to server %s:%s with K=%d\n", argv[1], argv[2], k);
+    printf("worker: connected to %s:%s, K=%d\n", argv[1], argv[2], k);
     fflush(stdout);
 
     while (connected && !stop_requested) {
