@@ -6,4 +6,8 @@ client
 *.out
 *.log
 
-.vscode/
+.vscode/out/
+jobs.log
+server.out
+server2.out
+worker.out
