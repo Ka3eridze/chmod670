@@ -11,3 +11,4 @@ jobs.log
 server.out
 server2.out
 worker.out
+out/

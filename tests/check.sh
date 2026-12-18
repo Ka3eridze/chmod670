@@ -120,9 +120,9 @@ pkill -f "nc 127.0.0.1 $PORT" 2>/dev/null
 [ -n "$ID" ] && [ "$FAST" = 1 ] && ok 8 "silent client does not block" || bad 8 "id '$ID' fast=$FAST"
 wait_state $ID "DONE 0" 5
 
-S=$($C status T12-99999 | head -1)
-$C status T12-99999 > /dev/null; E=$?
-[ "$S" = "T12-99999 UNKNOWN" ] && [ "$E" = 2 ] && ok 9 "unknown id" || bad 9 "got '$S' exit $E"
+S=$($C status T2-99999 | head -1)
+$C status T2-99999 > /dev/null; E=$?
+[ "$S" = "T2-99999 UNKNOWN" ] && [ "$E" = 2 ] && ok 9 "unknown id" || bad 9 "got '$S' exit $E"
 
 Z=$(ps -o pid,ppid,stat,comm --ppid $WPID | awk 'NR > 1 && $3 ~ /Z/' | wc -l)
 [ "$Z" = 0 ] && ok 10 "no zombies" || bad 10 "$Z zombies"

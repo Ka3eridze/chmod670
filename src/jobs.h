@@ -1,7 +1,7 @@
 #ifndef JOBS_H
 #define JOBS_H
 
-#define TEAM_PREFIX "T12"
+#define TEAM_PREFIX "T2"
 
 #define JOB_ID_MAX 32
 #define JOURNAL_FILE "jobs.log"

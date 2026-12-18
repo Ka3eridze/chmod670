@@ -53,7 +53,7 @@ Possible job states are:
 
 Example:
 
-`STATE T12-1 DONE 0\n`
+`STATE T2-1 DONE 0\n`
 
 For `FETCH`, the client reads exactly the number of bytes specified in `DATA`. No extra newline is added to the output.
 
@@ -104,6 +104,6 @@ A RESULT always frees one slot of that worker on the server. When the worker con
 Two kinds of lines:
 
 - `SUBMIT <id> <timeout> <priority> <command>`
-- `STATE <id> <state>` where state is written exactly as `status` prints it, e.g. `STATE T12-7 DONE 0`.
+- `STATE <id> <state>` where state is written exactly as `status` prints it, e.g. `STATE T2-7 DONE 0`.
 
 The line is on the disk (`journal_append` does `fsync`) before the server answers the client or changes the table.
